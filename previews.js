@@ -6,10 +6,16 @@ const diagrams = [
   <path d="M27 113Q67 6 130 112Q193 6 233 113M65 66v46m130-46v46M43 88v24m44-43v43m86-43v43m44-24v24"/>
   <path d="M100 102V88l10-3 8-15h28l11 15 12 4v13Z" fill="#fbd06b"/><circle cx="115" cy="102" r="7" fill="currentColor"/><circle cx="154" cy="102" r="7" fill="currentColor"/>
   <path d="M130 18v34m-9-10 9 10 9-10M65 144v26m-8-9 8 9 8-9m130-17v26m-8-9 8 9 8-9" stroke="#008667"/>`,
-  // Braced tower
-  `<path d="M9 209h240M36 208v-74h49v74M175 208V96h50v112" fill="#fff"/>
-  <path d="M82 208V45l85-18v181Z" fill="#c0b6ff"/>
-  <path d="M82 72h85M82 117h85M82 162h85M82 72l85 45-85 45 85 46m0-136-85 45 85 45-85 46M126 33V9M48 153h21m-21 15h21m120-48h21m-21 17h21M23 68q-16 15 0 30m15-42q-25 27 0 54m188-61q17 13 0 29m-14-41q25 27 0 54"/>`,
+  // Wave curling toward the seawall
+  `<circle cx="67" cy="47" r="21" fill="#ffd477"/>
+  <path d="M107 40q10-9 20 0 10-9 20 0m-28 15q7-6 14 0 7-6 14 0"/>
+  <path d="M159 188q62-82 4-108V65h49l18 123Z" fill="#fff"/>
+  <path d="M188 78q24 28 15 62" stroke="#9990e4"/>
+  <path d="M12 154q25-2 49-36 34-53 80-11-25-5-25 13 0 29 65 33l-8 43H12" fill="#74cbdf"/>
+  <path d="M16 169q41-7 61-44m-14 51q16-9 25-29m11 15q14 13 40 13" stroke="#fff"/>
+  <path d="m130 194 7-17 19-7 9-20 23-6 15 13 12 7 8 30Z" fill="#c3baff"/>
+  <path d="m156 170 12 5 12-13 8-18m-8 18 14 10 10-14m-36 17 3 18m23-21 5 21M12 195h234M29 209h194"/>
+  <path d="M155 127q13-14 1-28l-16-12m1 12-2-13 15-1" stroke="#007653"/>`,
   // Escalator and side brush
   `<path d="M20 205h53v-39h48v-39h48V88h48V49h24v156Z" fill="#fff"/><path d="M14 175 205 19h26M18 163 201 12h29" stroke-width="7"/>
   <path d="M32 183 223 28" stroke-width="12" stroke-dasharray="2 6" stroke="#007653"/>

@@ -7,10 +7,10 @@ const clips = [
     why: 'Follow the weight of the car. It passes from the road surface to the beams, then through the supports and down into the soil. The creator uses each part of the bridge to explain what the next part does.'
   },
   {
-    id: '7710881400051780896', handle: '3d__animaters', time: '1:13',
-    title: 'Can you build a tower that survives an earthquake?',
+    id: '7715387819794976030', handle: 'theitfails', time: '1:17',
+    title: 'How do you stop waves from washing over a seawall?',
     definition: 'In a trial-and-error video, a design runs into a problem, gets a fix and then faces another problem. We look for at least two rounds of failure and repair.',
-    why: 'When the tower bends, the narrator adds a steel frame. When that frame folds sideways, the narrator adds diagonal braces. Each problem gives the viewer a reason to change the design again.'
+    why: 'Waves spill over the straight wall, so the narrator curves the top to turn the water back. The waves still dig away at the base, so the narrator adds rocks. When storms loosen the rocks, interlocking concrete blocks take their place.'
   },
   {
     id: '7712099500701093127', handle: 'statumframe', time: '0:10',
@@ -56,4 +56,12 @@ function showClip(index) {
 pickers.forEach((button, index) => button.addEventListener('click', () => {
   if (button.getAttribute('aria-pressed') !== 'true') showClip(index);
 }));
-showClip(0);
+function openTrialExample() {
+  showClip(1);
+  document.querySelector('#formats').scrollIntoView();
+}
+if (location.hash === '#trial-and-error') openTrialExample();
+else showClip(0);
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#trial-and-error') openTrialExample();
+});
