@@ -2,7 +2,7 @@
 
 [Explore the interactive guide](https://devanwaltonai-blip.github.io/tiktok-learning-dataset/) · [Download the data and documentation](https://devanwaltonai-blip.github.io/tiktok-learning-dataset/tiktok-learning-v1.zip) · [Coding rubric](RUBRIC.md)
 
-How do short videos explain why a design fails? What do viewers say when the narrator invites them to fix it? This dataset accompanies *Teaching Through Failure—or Selling an Illusion of Mastery? What Viral “Educational Brainrot” Videos Reveal About Short-Form Learning*.
+How do short videos explain why a design fails? What do viewers say when the narrator invites them to fix it? Compare five ways of explaining ideas on TikTok and six kinds of audience response.
 
 ## Start with the study sample
 
@@ -12,7 +12,7 @@ How do short videos explain why a design fails? What do viewers say when the nar
 | [comments.csv](data/comments.csv) | One coded top-level response | 13,820 responses across 340 study videos |
 | [reliability.json](data/reliability.json) | Agreement by dimension | 1,657 videos and a separate 1,041-comment reliability panel |
 
-Read both CSVs as UTF-8. **Import video_id as text** to preserve every digit. Blanks indicate missing or inapplicable values. Filter videos to `in_study = 1` for the paper's 835 creator handles. To count videos, use the video table before joining. A join repeats each video once per sampled response.
+Read both CSVs as UTF-8. **Import video_id as text** to preserve every digit. Blanks indicate missing or inapplicable values. Filter videos to `in_study = 1` to select the 1,443 educational videos from 835 creator handles. To count videos, use the video table before joining. A join repeats each video once per sampled response.
 
 ```python
 import pandas as pd
@@ -28,7 +28,7 @@ print(pd.crosstab(responses.narrative_structure, responses.comment_cognitive_typ
                   normalize="index").round(3))
 ```
 
-Run `python verify.py` with Python 3.9+ for a dependency-free check and a breakdown by format.
+Run `python verify.py` with Python 3.9+ for a dependency-free check and a breakdown by format. The repository also includes `chart_data.py`, which regenerates the interactive chart counts from the two CSV files.
 
 ## How the sample was built
 
