@@ -8,17 +8,19 @@
 <link rel="stylesheet" href="style.css">
 <script src="counts.js" defer></script>
 <script src="explore.js" defer></script>
+<script src="previews.js" defer></script>
+<script src="videos.js" defer></script>
 </head>
 <body>
 <header><a class="brand" href="#"><svg viewBox="0 0 44 36" width="42" height="36" aria-hidden="true"><path fill="#00a579" d="M0 10Q0 1 10 1H21Q30 1 30 10V15Q30 24 20 24H12L4 31V23Q0 21 0 15Z"/><path fill="#4b47c9" d="M15 16Q15 9 24 9H35Q44 9 44 18V22Q44 28 40 30V36L32 30H24Q15 30 15 22Z"/><path fill="#172f2d" d="M15 24V16Q15 9 24 9H30V15Q30 24 20 24Z"/></svg>Learning on TikTok</a>
-<nav><a href="#explore">Explore</a><a href="#methods">Methods</a><a href="#files">Files</a><a href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset">GitHub ↗</a></nav></header>
+<nav><a href="#explore">Explore</a><a href="#formats">Videos</a><a href="#methods">Methods</a><a href="#files">Files</a><a href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset">GitHub ↗</a></nav></header>
 <main>
 <div class="hero">
 <div class="intro"><div class="edition">Research dataset <span>Version 1.0</span></div>
 <h1>How TikTok<br>teaches</h1>
 <p>Imagine two videos about a seawall. One explains how the wall holds back waves. The other asks you to build it, watch it fail and try again.</p>
 <p>How did viewers respond? Explore <strong>1,443 educational videos</strong> and <strong>13,820 comments</strong> sampled from 340 of them.</p>
-<div class="actions"><a class="primary" href="tiktok-learning-v1.zip" download>Download data <span>↓</span></a><a href="#files">Browse files ↘</a></div></div>
+<div class="actions"><a class="primary" href="tiktok-learning-v1.zip" download>Download data <span>↓</span></a><a href="#formats">Watch examples ↓</a></div></div>
 <figure id="explore">
 <h2>What did viewers say?</h2>
 <label for="reaction">Compare comments that</label>
@@ -41,8 +43,31 @@
 </figure></div>
 <section id="reading"><h2>How to read the chart</h2><div>
 <p>Each side starts with 100 bubbles. Choose “Ask a follow-up question” and you’ll see about 10 colored bubbles for step-by-step videos and 6 for trial and error. That’s the share of comments in each group that asked a question or applied the idea to a new situation.</p>
-<p>Models assigned each comment one main label. A video with more sampled comments has more weight in the chart. The sample comments shown above are invented to illustrate the labels. The percentages come from real comments. It can’t tell us which approach taught them more.</p>
+<p>Models assigned each comment one main label. A video with more sampled comments has more weight in the chart. The sample comments shown above are invented to illustrate the labels. The percentages come from real comments. The chart can’t tell us which approach taught them more.</p>
 </div></section>
+<section id="formats">
+<h2>Five ways to tell a story</h2>
+<p>Watch a clip from each format. All three models agreed on the label for each of these videos. The notes explain what to listen for.</p>
+<div class="picker" role="group" aria-label="Choose a video format">
+<button type="button">Step by step</button>
+<button type="button">Trial and error</button>
+<button type="button">Correcting a misconception</button>
+<button type="button">Lists and trivia</button>
+<button type="button">Other stories</button>
+</div>
+<div class="stage">
+<div id="player"></div>
+<div class="notes" aria-live="polite" aria-atomic="true">
+<div id="clip-meta"></div>
+<h3 id="clip-title"></h3>
+<p id="definition"></p>
+<h4>Why it fits</h4>
+<p id="why"></p>
+<a id="original" target="_blank" rel="noopener noreferrer">Watch on TikTok ↗</a>
+</div></div>
+<small>Loading a video connects you to TikTok. Some browsers may direct you to the original post. The labels describe how each video tells its story. They don’t verify every claim.</small>
+<noscript>Turn on JavaScript to load the video examples.</noscript>
+</section>
 <section id="files"><h2>Download the data</h2><div>
 <a class="file" download href="data/videos.csv"><div><b>Videos</b><span>2,266 records with public links, engagement and sample selection flags</span></div><span class="tag">CSV ↓</span></a>
 <a class="file" download href="data/comments.csv"><div><b>Comment annotations</b><span>13,820 coded responses linked to 340 videos</span></div><span class="tag">CSV ↓</span></a>
