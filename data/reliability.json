@@ -1,0 +1,225 @@
+{
+  "rubric_version": "rubric_v2_1",
+  "videos": {
+    "n": 1657,
+    "dimensions": {
+      "is_educational": {
+        "kind": "binary",
+        "krippendorff_alpha": 0.8001,
+        "r_gemini_openai": 0.7795,
+        "r_gemini_typesafe": 0.9113,
+        "r_openai_typesafe": 0.9045,
+        "means": {
+          "gemini": 0.8073,
+          "openai": 0.9213,
+          "typesafe": 0.8559
+        }
+      },
+      "topic_domain": {
+        "kind": "choice",
+        "krippendorff_alpha": 0.8915,
+        "kappa_gemini_openai": 0.8901,
+        "kappa_gemini_typesafe": 0.8932,
+        "kappa_openai_typesafe": 0.8913,
+        "exact_3way_pct": 86.48
+      },
+      "ai_templated_style": {
+        "kind": "score",
+        "krippendorff_alpha": 0.5819,
+        "r_gemini_openai": 0.7798,
+        "r_gemini_typesafe": 0.8303,
+        "r_openai_typesafe": 0.8303,
+        "means": {
+          "gemini": 1.2607,
+          "openai": 1.7883,
+          "typesafe": 1.9277
+        }
+      },
+      "narrative_structure": {
+        "kind": "choice",
+        "krippendorff_alpha": 0.7959,
+        "kappa_gemini_openai": 0.7745,
+        "kappa_gemini_typesafe": 0.8142,
+        "kappa_openai_typesafe": 0.8003,
+        "exact_3way_pct": 77.13
+      },
+      "hook_strategy": {
+        "kind": "choice",
+        "krippendorff_alpha": 0.6312,
+        "kappa_gemini_openai": 0.5531,
+        "kappa_gemini_typesafe": 0.676,
+        "kappa_openai_typesafe": 0.6767,
+        "exact_3way_pct": 63.25
+      },
+      "failure_escalation_depth": {
+        "kind": "score",
+        "krippendorff_alpha": 0.8954,
+        "r_gemini_openai": 0.9371,
+        "r_gemini_typesafe": 0.9014,
+        "r_openai_typesafe": 0.9366,
+        "means": {
+          "gemini": 0.8448,
+          "openai": 1.0852,
+          "typesafe": 1.2667
+        }
+      },
+      "participatory_agency": {
+        "kind": "score",
+        "krippendorff_alpha": 0.9488,
+        "r_gemini_openai": 0.9562,
+        "r_gemini_typesafe": 0.9539,
+        "r_openai_typesafe": 0.9639,
+        "means": {
+          "gemini": 1.092,
+          "openai": 1.0197,
+          "typesafe": 1.0522
+        }
+      },
+      "rational_reconstruction": {
+        "kind": "binary",
+        "krippendorff_alpha": 0.8511,
+        "r_gemini_openai": 0.8349,
+        "r_gemini_typesafe": 0.9025,
+        "r_openai_typesafe": 0.9369,
+        "means": {
+          "gemini": 0.2381,
+          "openai": 0.3647,
+          "typesafe": 0.3643
+        }
+      },
+      "misconception_refutation": {
+        "kind": "score",
+        "krippendorff_alpha": 0.812,
+        "r_gemini_openai": 0.8729,
+        "r_gemini_typesafe": 0.8872,
+        "r_openai_typesafe": 0.9263,
+        "means": {
+          "gemini": 1.0176,
+          "openai": 1.3465,
+          "typesafe": 1.4702
+        }
+      },
+      "causal_mechanism_depth": {
+        "kind": "score",
+        "krippendorff_alpha": 0.8274,
+        "r_gemini_openai": 0.8826,
+        "r_gemini_typesafe": 0.8938,
+        "r_openai_typesafe": 0.9031,
+        "means": {
+          "gemini": 1.4977,
+          "openai": 1.6065,
+          "typesafe": 1.8811
+        }
+      },
+      "contrasting_cases": {
+        "kind": "binary",
+        "krippendorff_alpha": 0.6019,
+        "r_gemini_openai": 0.8022,
+        "r_gemini_typesafe": 0.7404,
+        "r_openai_typesafe": 0.7166,
+        "means": {
+          "gemini": 0.1301,
+          "openai": 0.1395,
+          "typesafe": 0.3386
+        }
+      },
+      "analogical_bridging": {
+        "kind": "binary",
+        "krippendorff_alpha": 0.7049,
+        "r_gemini_openai": 0.7154,
+        "r_gemini_typesafe": 0.823,
+        "r_openai_typesafe": 0.8444,
+        "means": {
+          "gemini": 0.2652,
+          "openai": 0.4,
+          "typesafe": 0.4656
+        }
+      },
+      "scaffolding_coherence": {
+        "kind": "score",
+        "krippendorff_alpha": 0.7041,
+        "r_gemini_openai": 0.7183,
+        "r_gemini_typesafe": 0.893,
+        "r_openai_typesafe": 0.776,
+        "means": {
+          "gemini": 1.9924,
+          "openai": 1.6119,
+          "typesafe": 1.8206
+        }
+      },
+      "brainrot_absurdity": {
+        "kind": "score",
+        "krippendorff_alpha": 0.8173,
+        "r_gemini_openai": 0.8851,
+        "r_gemini_typesafe": 0.9149,
+        "r_openai_typesafe": 0.887,
+        "means": {
+          "gemini": 0.6306,
+          "openai": 0.8564,
+          "typesafe": 0.7017
+        }
+      },
+      "epistemic_accuracy_risk": {
+        "kind": "score",
+        "krippendorff_alpha": 0.3766,
+        "r_gemini_openai": 0.3727,
+        "r_gemini_typesafe": 0.6676,
+        "r_openai_typesafe": 0.6327,
+        "means": {
+          "gemini": 0.7019,
+          "openai": 1.2972,
+          "typesafe": 1.0725
+        }
+      },
+      "illusion_of_simplicity_risk": {
+        "kind": "score",
+        "krippendorff_alpha": 0.7668,
+        "r_gemini_openai": 0.8032,
+        "r_gemini_typesafe": 0.8531,
+        "r_openai_typesafe": 0.7969,
+        "means": {
+          "gemini": 1.1785,
+          "openai": 1.1441,
+          "typesafe": 1.343
+        }
+      }
+    }
+  },
+  "comments": {
+    "n": 1041,
+    "dimensions": {
+      "comment_cognitive_type": {
+        "kind": "choice",
+        "krippendorff_alpha": 0.7179,
+        "kappa_gemini_openai": 0.6963,
+        "kappa_gemini_typesafe": 0.6971,
+        "kappa_openai_typesafe": 0.7612,
+        "exact_3way_pct": 72.33
+      },
+      "shows_curiosity_or_transfer": {
+        "kind": "binary",
+        "krippendorff_alpha": 0.7043,
+        "r_gemini_openai": 0.7483,
+        "r_gemini_typesafe": 0.8556,
+        "r_openai_typesafe": 0.8081,
+        "means": {
+          "gemini": 0.2742,
+          "openai": 0.3878,
+          "typesafe": 0.2489
+        }
+      },
+      "challenges_accuracy_or_logic": {
+        "kind": "binary",
+        "krippendorff_alpha": 0.5791,
+        "r_gemini_openai": 0.7084,
+        "r_gemini_typesafe": 0.6979,
+        "r_openai_typesafe": 0.8057,
+        "means": {
+          "gemini": 0.1428,
+          "openai": 0.2562,
+          "typesafe": 0.3443
+        }
+      }
+    }
+  }
+}

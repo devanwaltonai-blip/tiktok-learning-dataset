@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How TikTok teaches · Research dataset</title>
+<meta name="description" content="Explore 1,443 educational TikTok videos and 13,820 coded comments. Compare five narrative formats and download the research data.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#161616;font:17px/1.55 Arial,Helvetica,sans-serif}main,header,footer{width:min(1180px,90%);margin:auto}a{color:inherit;text-underline-offset:4px}a:hover{color:#b43800}a:focus-visible,button:focus-visible{outline:3px solid #eb5315;outline-offset:4px}
+header,nav,.actions,.legend,footer,.file{display:flex;align-items:center;justify-content:space-between;gap:24px}header,footer{padding:22px 0;font-size:15px}header{border-bottom:2px solid}nav a,.actions a,.file{text-decoration:none}header b{display:flex;align-items:center;gap:12px;letter-spacing:-.4px}i{display:inline-block;width:31px;height:25px;background:repeating-linear-gradient(115deg,#171717 0 4px,transparent 4px 7px);border-right:5px solid #f55b20}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:clamp(54px,7vw,105px) 0}
+small,.num,.tag,.legend,button,code{font:13px/1.45 'Courier New',monospace;font-variant-numeric:tabular-nums}small,.tag{text-transform:uppercase;letter-spacing:1px;font-weight:bold}small{display:flex;align-items:center;gap:10px}small:before{content:'';width:9px;height:9px;background:#f55b20}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(56px,7.3vw,100px);letter-spacing:-.078em;line-height:.94;margin:25px 0}p{color:#494949;max-width:64ch;text-wrap:pretty}.hero p{font-size:clamp(18px,1.55vw,22px);line-height:1.45;max-width:41ch}.actions{margin-top:32px;justify-content:flex-start;font-size:15px;font-weight:bold}.actions a:first-child{padding:15px 21px;background:#171717;color:white}.actions a:first-child:hover{background:#a93600}.actions span{margin-left:12px}
+figure{border-block:1px solid;padding:18px 0}.legend{gap:8px;flex-wrap:wrap;margin-bottom:24px}.toggle{display:flex}button{padding:8px 12px;background:white;border:1px solid #161616;cursor:pointer;color:#161616}button+button{border-left:0}button[aria-pressed=true]{background:#161616;color:white}.row{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:15px;margin:15px 0;align-items:center}.track{grid-column:1/-1;height:15px;background:#eee}.bar{height:100%;background:#222;width:var(--size);transition:width .35s}.row:nth-child(3) .bar{background:repeating-linear-gradient(120deg,#fa5d19 0 4px,#fff 4px 6px)}.num{font-weight:bold;font-size:15px}figcaption{font-size:14px;color:#555;margin-top:22px}
+section:not(.hero){display:grid;grid-template-columns:34% 1fr;gap:5%;border-top:2px solid;padding:40px 0 64px}h2{font-size:clamp(32px,3.3vw,48px);letter-spacing:-.055em;line-height:1.05}h3{font-size:21px;letter-spacing:-.55px}p+p,h3:not(:first-child){margin-top:20px}h3+p{margin-top:6px}.file{border-bottom:1px solid #ccc;padding:18px 0}.file:first-child{padding-top:0}.file b{font-size:21px;letter-spacing:-.6px}.file span{display:block;color:#555;font-size:15px}.file .tag{color:inherit;white-space:nowrap;font-size:13px}code{font-size:.9em;background:#eee;padding:2px 4px}footer{border-top:2px solid}
+@media(max-width:880px){.hero,section:not(.hero){grid-template-columns:1fr;gap:34px}main,header,footer{width:min(90%,650px)}h1{font-size:clamp(58px,12.8vw,88px)}.hero{padding:44px 0}nav a:not(:last-child){display:none}.actions{gap:18px;font-size:14px}.actions a:first-child{padding:14px}.actions span{margin-left:4px}.file{gap:10px}.legend{margin-bottom:18px}.tag{letter-spacing:.4px}section:not(.hero){padding:32px 0 42px}footer{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+<header><b><i></i>Learning on TikTok</b><nav><a href="#files">Files</a><a href="#methods">Methods</a><a href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset">GitHub ↗</a></nav></header>
+<main>
+<section class="hero"><div><small>Research dataset &nbsp; / &nbsp; v1.0</small>
+<h1>How TikTok<br>teaches</h1>
+<p>Some explainers show how a design works. Others let you watch it fail first. Explore how creators tell these stories across <strong>1,443 videos</strong> and how viewers respond in <strong>13,820 comments</strong>.</p>
+<div class="actions"><a download href="tiktok-learning-v1.zip">Download ZIP <span>↓</span></a><a href="#files">Browse files <span>↘</span></a></div></div>
+<figure><div class="legend"><b>BY NARRATIVE FORMAT</b><div class="toggle"><button aria-pressed="true">Videos</button><button aria-pressed="false">Comments</button></div></div>
+<div id="bars">
+<div class="row">Correcting a misconception<span class="num" data-total="462" data-comments="4229">462</span><div class="track"><div class="bar" style="--size:92.4%"></div></div></div>
+<div class="row">Step-by-step explanation<span class="num" data-total="417" data-comments="4338">417</span><div class="track"><div class="bar" style="--size:83.4%"></div></div></div>
+<div class="row">Iterative failure and repair<span class="num" data-total="340" data-comments="3832">340</span><div class="track"><div class="bar" style="--size:68%"></div></div></div>
+<div class="row">List or trivia<span class="num" data-total="116" data-comments="684">116</span><div class="track"><div class="bar" style="--size:23.2%"></div></div></div>
+<div class="row">Other narrative<span class="num" data-total="108" data-comments="737">108</span><div class="track"><div class="bar" style="--size:21.6%"></div></div></div>
+</div><figcaption aria-live="polite">340 of 1,443 videos show a design failing and being revised at least twice.</figcaption></figure></section>
+<section id="files"><h2>Dataset files</h2><div>
+<a class="file" download href="data/videos.csv"><div><b>Videos</b><span>2,266 records with public links, engagement and study inclusion flags</span></div><span class="tag">CSV ↓</span></a>
+<a class="file" download href="data/comments.csv"><div><b>Comment annotations</b><span>13,820 coded responses linked to 340 videos</span></div><span class="tag">CSV ↓</span></a>
+<a class="file" href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset/blob/main/CODEBOOK.md"><div><b>Field guide</b><span>Column definitions, units and missing values</span></div><span class="tag">Read ↗</span></a>
+<a class="file" href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset/blob/main/RUBRIC.md"><div><b>Coding rubric</b><span>16 video dimensions and 3 comment dimensions</span></div><span class="tag">Read ↗</span></a>
+<a class="file" download href="data/reliability.json"><div><b>Model agreement</b><span>Reliability estimates for each dimension</span></div><span class="tag">JSON ↓</span></a></div></section>
+<section id="methods"><h2>From search<br>to sample</h2><div><h3>2,266 videos collected</h3><p>Researchers combined keyword searches with creator catalogs to find public posts across topics such as engineering, medicine and everyday design. The sample deliberately spans teaching formats, so its proportions may differ from those across TikTok.</p>
+<h3>1,657 videos scored</h3><p>Gemini, OpenAI and TypeSafe models independently evaluated captions and transcripts. The dataset includes individual scores and combined estimates for features such as causal reasoning and the number of failed attempts.</p>
+<h3>1,443 videos in the study</h3><p>Filter <code>in_study</code> to <code>1</code> for videos with positive views and an educational probability of at least 0.65. These videos come from 835 creator handles.</p>
+<h3>340 videos with sampled comments</h3><p>Import <code>video_id</code> as text and use it to join the files. The comments span all five formats. Of the 13,820 responses, 1,000 have ratings from three models and the rest have one. The labels describe what viewers wrote. Measuring what they learned would require separate evidence.</p>
+<p><a href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset#start-with-the-study-sample">Try the Python example ↗</a></p></div></section>
+<section><h2>Using the data</h2><div><p>The files retain public creator links and omit viewer identifiers, original comment text, transcripts and media. Please respect viewer privacy.</p><p>This dataset accompanies <em>Teaching Through Failure—or Selling an Illusion of Mastery? What Viral “Educational Brainrot” Videos Reveal About Short-Form Learning</em>.</p>
+<p><strong>Suggested citation</strong><br>How TikTok teaches. Educational videos and audience responses. Version 1.0, 10 December 2026. <a href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset">GitHub dataset ↗</a></p></div></section>
+</main><footer>Research dataset · December 2026<a href="#">Back to top ↑</a></footer>
+<script>
+const buttons=document.querySelectorAll('button');
+buttons.forEach((button,index)=>button.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b===button));
+ document.querySelectorAll('.num').forEach(el=>{
+ const n=Number(index?el.dataset.comments:el.dataset.total);
+ el.textContent=n.toLocaleString('en-US');
+ el.parentNode.querySelector('.bar').style.setProperty('--size',n/(index?50:5)+'%');
+ });
+ document.querySelector('figcaption').textContent=index?'3,832 comments come from 91 videos about failure and repair. The full comment sample spans 340 videos.':'340 of 1,443 videos show a design failing and being revised at least twice.';
+});
+</script></html>
