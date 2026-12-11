@@ -1,18 +1,21 @@
-# How TikTok teaches
+# How TikTok Teaches (v1.1)
 
-[Explore the interactive guide](https://devanwaltonai-blip.github.io/tiktok-learning-dataset/) · [Download the data and documentation](https://devanwaltonai-blip.github.io/tiktok-learning-dataset/tiktok-learning-v1.zip) · [Coding rubric](RUBRIC.md)
+**Curator:** Devan Walton ([ORCID: 0009-0009-4905-7976](https://orcid.org/0009-0009-4905-7976))
 
-How do short videos explain why a design fails? What do viewers say when the narrator invites them to fix it? Compare five ways of explaining ideas on TikTok and six kinds of audience response.
+[Explore the interactive website](https://devanwaltonai-blip.github.io/tiktok-learning-dataset/) · [Download the v1.1 bundle](https://devanwaltonai-blip.github.io/tiktok-learning-dataset/tiktok-learning-v1.zip) · [Dataset Card](DATASET_CARD.md) · [Codebook](CODEBOOK.md) · [Coding Rubric](RUBRIC.md)
+
+How do 60-second TikTok videos teach through iterative failure—and why do viewers respond *"I'm so smart"* instead of asking follow-up questions? This open learning-sciences dataset pairs **2,266 public TikTok videos** (1,657 scored across three independent calibrated decision models; **1,443 in-study educational videos** across 835 creators) with **13,820 coded audience comments** across 340 videos.
 
 ## Start with the study sample
 
 | File | Unit | Coverage |
 | --- | --- | --- |
-| [videos.csv](data/videos.csv) | One public TikTok video | 2,266 collected, 1,657 scored, 1,443 in the study |
-| [comments.csv](data/comments.csv) | One coded top-level response | 13,820 responses across 340 study videos |
-| [reliability.json](data/reliability.json) | Agreement by dimension | 1,657 videos and a separate 1,041-comment reliability panel |
+| [data/videos.csv](data/videos.csv) | One public TikTok video | 2,266 collected, 1,657 scored, 1,443 in-study (`in_study = 1`) |
+| [data/comments.csv](data/comments.csv) | One coded top-level comment | 13,820 responses across 340 study videos |
+| [data/reliability.json](data/reliability.json) | Inter-model agreement | 1,657 videos and 1,041-comment tri-model validation panel |
+| [figures/](figures/) | Publication figures | 6 high-resolution monochrome plates (600-DPI PNG + Vector PDF) |
 
-Read both CSVs as UTF-8. **Import video_id as text** to preserve every digit. Blanks indicate missing or inapplicable values. Filter videos to `in_study = 1` to select the 1,443 educational videos from 835 creator handles. To count videos, use the video table before joining. A join repeats each video once per sampled response.
+Read both CSVs as UTF-8 and **import `video_id` as text** to preserve all 19 digits. Filter `videos.csv` to `in_study == 1` for the 1,443 educational study videos.
 
 ```python
 import pandas as pd
@@ -21,29 +24,37 @@ videos = pd.read_csv("data/videos.csv", dtype={"video_id": "string"}, keep_defau
 comments = pd.read_csv("data/comments.csv", dtype={"video_id": "string"})
 study = videos.query("in_study == 1")
 print(study.narrative_structure.value_counts())
-responses = comments.merge(study[["video_id", "narrative_structure"]],
-                           on="video_id", validate="many_to_one")
+
+responses = comments.merge(
+    study[["video_id", "narrative_structure"]],
+    on="video_id",
+    validate="many_to_one",
+)
 assert len(responses) == len(comments)
-print(pd.crosstab(responses.narrative_structure, responses.comment_cognitive_type,
-                  normalize="index").round(3))
+print(pd.crosstab(responses.narrative_structure, responses.comment_cognitive_type, normalize="index").round(3))
 ```
 
-Run `python verify.py` with Python 3.9+ for a dependency-free check and a breakdown by format. The repository also includes `chart_data.py`, which regenerates the interactive chart counts from the two CSV files.
+Run `python verify.py` with Python 3.9+ for a zero-dependency integrity check, or run `python chart_data.py` to regenerate `site_data.js` and `tiktok-learning-v1.zip` directly from the CSV/JSON tables.
 
-## How the sample was built
+## Privacy and Citation
 
-The researchers used Monid AI to collect public TikTok records through targeted keyword searches, relevance and date sorting, and creator catalogs. Posts span April 2020 to December 2026. Counts reflect collection-time snapshots. Public links can change. The sample deliberately includes several teaching formats and does not estimate their prevalence across TikTok.
+This release retains public creator handles and TikTok links for provenance while omitting viewer usernames, original comment IDs, raw comment text, raw captions, transcripts, and audiovisual media. Please respect viewer privacy and avoid re-identification attempts.
 
-Three models scored 1,657 videos using captions and transcripts. The study retained videos with an educational probability of at least 0.65 and positive views. The 214 remaining scored videos and 609 unscored records stay in the table for sensitivity and coverage checks.
+### APA Citation
 
-The comment sample covers a subset of videos and excludes very short responses. Gemini scored every released comment. OpenAI and TypeSafe also scored 1,000 of them. The larger reliability panel includes records outside the final linked sample. See [field definitions](CODEBOOK.md) and the [exact scoring prompts and anchors](RUBRIC.md).
+> Walton, D. (2026). *How TikTok Teaches: Educational Short-Form Videos, Learning-Science Structure, and Audience Responses* (Version 1.1) [Data set]. Zenodo. https://github.com/devanwaltonai-blip/tiktok-learning-dataset
 
-Viewer language can suggest curiosity, humor or self-confidence. It cannot establish learning gains. Comments cluster within videos and videos within creators. Account for those dependencies when estimating uncertainty. Treat the low-agreement factual accuracy risk score as exploratory.
+### BibTeX
 
-## Privacy and citation
-
-This release retains public creator attribution and video links. It omits viewer handles, original comment IDs, comment text, captions, transcripts and audiovisual files. Please avoid attempts to identify viewers. For corrections or removal requests, use [Issues](https://github.com/devanwaltonai-blip/tiktok-learning-dataset/issues) without posting private information.
-
-Suggested citation — *How TikTok teaches: Educational videos and audience responses*. Dataset, version 1.0 (10 December 2026). https://github.com/devanwaltonai-blip/tiktok-learning-dataset
-
-Third-party material remains subject to its respective rights.
+```bibtex
+@dataset{walton_2026_tiktok_learning,
+  author    = {Walton, Devan},
+  title     = {How TikTok Teaches: Educational Short-Form Videos, Learning-Science Structure, and Audience Responses},
+  version   = {1.1},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  url       = {https://github.com/devanwaltonai-blip/tiktok-learning-dataset},
+  note      = {ORCID: 0009-0009-4905-7976}
+}
+```

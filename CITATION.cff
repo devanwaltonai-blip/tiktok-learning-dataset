@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "How TikTok Teaches: Educational Short-Form Videos, Learning-Science Structure, and Audience Responses"
+message: "If you use this dataset in your research, please cite it using the metadata below."
+type: dataset
+authors:
+  - family-names: "Walton"
+    given-names: "Devan"
+    orcid: "https://orcid.org/0009-0009-4905-7976"
+version: "1.1.0"
+date-released: "2026-12-10"
+repository-code: "https://github.com/devanwaltonai-blip/tiktok-learning-dataset"
+url: "https://devanwaltonai-blip.github.io/tiktok-learning-dataset/"
+license: "CC-BY-4.0"
+keywords:
+  - "informal learning"
+  - "learning sciences"
+  - "TikTok"
+  - "short-form video"
+  - "educational brainrot"
+  - "productive failure"
+  - "conceptual change"
+  - "dataset"
+abstract: >-
+  An open multi-domain learning-sciences dataset pairing 2,266 public TikTok videos
+  (1,657 scored by three independent calibrated decision-model families; 1,443
+  in-study educational videos across 835 creators) with 13,820 coded audience comments
+  across 340 videos.

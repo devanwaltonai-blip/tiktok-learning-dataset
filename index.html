@@ -3,85 +3,455 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How TikTok teaches · Educational videos and audience responses</title>
-<meta name="description" content="Compare how viewers respond to different ways of explaining an idea. Explore 1,443 educational TikTok videos and 13,820 coded comments.">
+<title>How TikTok Teaches · Open Educational Video &amp; Audience Response Dataset (v1.1)</title>
+<meta name="description" content="Explore 1,443 educational TikTok videos and 13,820 coded viewer comments examining iterative failure-escalation ('educational brainrot'), learning-science structure, and the illusion of mastery.">
 <link rel="stylesheet" href="style.css">
-<script src="counts.js" defer></script>
+<script src="site_data.js" defer></script>
+<script src="previews.js" defer></script>
+<script src="videos.js" defer></script>
 <script src="explore.js" defer></script>
-<script src="previews.js?v=seawall" defer></script>
-<script src="videos.js?v=seawall" defer></script>
 </head>
 <body>
-<header><a class="brand" href="#"><svg viewBox="0 0 44 36" width="42" height="36" aria-hidden="true"><path fill="#00a579" d="M0 10Q0 1 10 1H21Q30 1 30 10V15Q30 24 20 24H12L4 31V23Q0 21 0 15Z"/><path fill="#4b47c9" d="M15 16Q15 9 24 9H35Q44 9 44 18V22Q44 28 40 30V36L32 30H24Q15 30 15 22Z"/><path fill="#172f2d" d="M15 24V16Q15 9 24 9H30V15Q30 24 20 24Z"/></svg>Learning on TikTok</a>
-<nav><a href="#explore">Explore</a><a href="#formats">Videos</a><a href="#methods">Methods</a><a href="#files">Files</a><a href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset">GitHub ↗</a></nav></header>
+
+<div class="site-header">
+  <header>
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="20" height="20">
+          <line x1="4" y1="23" x2="24" y2="23" stroke="#111111" stroke-width="1.5"/>
+          <line x1="4" y1="4" x2="4" y2="23" stroke="#111111" stroke-width="1.5"/>
+          <rect x="7" y="13" width="4" height="10" fill="#111111"/>
+          <rect x="13" y="8" width="4" height="15" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+          <rect x="19" y="6" width="4" height="17" fill="#2c4454"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-title">How TikTok Teaches</span>
+        <span class="brand-sub">Open Learning-Science Corpus · Version 1.1</span>
+      </span>
+    </a>
+    <nav aria-label="Primary sections">
+      <a href="#explorer">Video Explorer</a>
+      <a href="#within">Within Creators</a>
+      <a href="#formats">Watch Clips</a>
+      <a href="#profiles">AI &amp; Figures</a>
+      <a href="#files">Data &amp; Cite</a>
+      <a class="nav-gh" href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset">GitHub ↗</a>
+    </nav>
+  </header>
+</div>
+
 <main>
+
+<!-- HERO + INTERACTIVE FIGURE 1 -->
 <div class="hero">
-<div class="intro"><div class="edition">Research dataset <span>Version 1.0</span></div>
-<h1>How TikTok<br>teaches</h1>
-<p>Imagine two videos about a seawall. One explains how the wall holds back waves. The other asks you to build it, watch it fail and try again.</p>
-<p>How did viewers respond? Explore <strong>1,443 educational videos</strong> and <strong>13,820 comments</strong> sampled from 340 of them.</p>
-<div class="actions"><a class="primary" href="tiktok-learning-v1.zip" download>Download data <span>↓</span></a><a href="#formats">Watch examples ↓</a></div></div>
-<figure id="explore">
-<h2>What did viewers say?</h2>
-<label for="reaction">Compare comments that</label>
-<select id="reaction">
-<option value="genuine_learning_aha">Express new understanding</option>
-<option value="participatory_ego_play">Joke about being the inventor</option>
-<option value="curiosity_or_transfer_question">Ask a follow-up question</option>
-<option value="technical_critique_or_correction">Offer a technical correction</option>
-<option value="scaffolding_or_ai_callout">Flag gaps, AI or reposts</option>
-<option value="humor_meme_or_offtopic">Joke or go off topic</option>
-</select>
-<div id="example" aria-live="polite"></div>
-<div class="pair" aria-live="polite" aria-atomic="true">
-<div class="group"><h3>Step by step</h3><div class="rate"></div><div class="grid" aria-hidden="true"></div><div class="base"></div></div>
-<div class="group"><h3>Trial and error</h3><div class="rate"></div><div class="grid" aria-hidden="true"></div><div class="base"></div></div>
+  <div>
+    <div class="kicker">Open Learning-Science Dataset · Dec 2026 · <span id="doi-kicker">Curated by Devan Walton</span></div>
+    <h1>Teaching through <em>failure</em>—or selling an illusion of mastery?</h1>
+    <p class="hero-lead">Imagine two 60-second TikTok videos about a seawall. One walks step by step through how the wall holds back waves. The other drops <em>you</em> on the beach to build a straight wall, watch it erode, curve it, add tetrapods, and hear: “Congratulations, genius, you just invented the seawall.”</p>
+    <p>Across <strong>1,443 educational TikTok videos</strong> and <strong>13,820 coded viewer comments</strong>, we found a striking paradox: viral trial-and-error explainers pack in the strongest learning-science structure in the corpus—yet their lone-genius payoff floods comment threads with playful ego-flattery while crowding out follow-up curiosity.</p>
+    <div class="actions">
+      <a class="btn-primary" href="tiktok-learning-v1.zip" download>Download Dataset (ZIP) ↓</a>
+      <a class="btn-ghost" href="#explorer">Explore all 1,443 videos ↓</a>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi"><b>1,443</b><span>Educational videos across 835 creators</span></div>
+      <div class="kpi"><b>13,820</b><span>Coded viewer comments on 340 videos</span></div>
+      <div class="kpi"><b>3 Models</b><span>Independent AI raters per transcript</span></div>
+    </div>
+  </div>
+
+  <div class="plate" id="paradox">
+    <div class="plate-head">
+      <span class="plate-label">Figure 1 · What Did Viewers Say?</span>
+      <span class="plate-unit">Share of comments by video format (%)</span>
+    </div>
+
+    <div class="chips" id="reaction-chips" role="group" aria-label="Choose a viewer comment reaction">
+      <button type="button" class="chip" data-react="genuine_learning_aha" aria-pressed="true">New Understanding</button>
+      <button type="button" class="chip muted-clay" data-react="participatory_ego_play" aria-pressed="false">“I’m So Smart” Ego-Play</button>
+      <button type="button" class="chip" data-react="curiosity_or_transfer_question" aria-pressed="false">Follow-Up Question</button>
+      <button type="button" class="chip" data-react="technical_critique_or_correction" aria-pressed="false">Technical Critique</button>
+      <button type="button" class="chip" data-react="scaffolding_or_ai_callout" aria-pressed="false">Skipped Steps / AI</button>
+      <button type="button" class="chip" data-react="humor_meme_or_offtopic" aria-pressed="false">Humor / Off-Topic</button>
+    </div>
+
+    <svg id="paradox-svg" class="chart" viewBox="0 0 540 225" role="img" aria-label="Horizontal bar chart comparing viewer comment shares across Step-by-Step, Single Refutation, Clean Trial-and-Error, and Absurdist Brainrot formats"></svg>
+
+    <div id="paradox-quote" class="paradox-quote" aria-live="polite"></div>
+
+    <details class="tech-drawer">
+      <summary>Compare exact comment counts across all five video formats</summary>
+      <div class="drawer-body pub-table-wrap">
+        <table class="pub-table" aria-label="Exact comment counts by narrative format">
+          <thead>
+            <tr>
+              <th>Video Format</th>
+              <th class="num">Videos</th>
+              <th class="num">Comments</th>
+              <th class="num">Selected</th>
+              <th class="num">Share</th>
+            </tr>
+          </thead>
+          <tbody id="paradox-tbody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <p class="fig-caption">
+      <strong class="cap-lead">Figure 1.</strong>
+      <em>Trial-and-error explainers trigger ten times more “I’m so smart” ego-play than conventional explainers while drawing fewer insight and curiosity comments.</em>
+      Click any reaction above to compare Clean Trial-and-Error, Absurdist “Brainrot” (absurdity &ge; 1.8/3), Single Refutation, and Step-by-Step walkthroughs. Illustrative quotes are composite examples protecting viewer privacy.
+    </p>
+  </div>
 </div>
-<figcaption>Each bubble represents 1% of the sampled comments for that format. Colored bubbles show the selected response, rounded to the nearest percent.</figcaption>
-<details><summary>Compare all five video formats</summary><div id="all"></div></details>
-<noscript>Comments expressing new understanding accounted for 786 of 4,338 responses on step-by-step videos and 351 of 3,832 on trial-and-error videos. Enable JavaScript to compare other reactions.</noscript>
-</figure></div>
-<section id="reading"><h2>How to read the chart</h2><div>
-<p>Each side starts with 100 bubbles. Choose “Ask a follow-up question” and you’ll see about 10 colored bubbles for step-by-step videos and 6 for trial and error. That’s the share of comments in each group that asked a question or applied the idea to a new situation.</p>
-<p>Models assigned each comment one main label. A video with more sampled comments has more weight in the chart. The sample comments shown above are invented to illustrate the labels. The percentages come from real comments. The chart can’t tell us which approach taught them more.</p>
-</div></section>
-<section id="formats">
-<h2>Five ways to tell a story</h2>
-<p>Watch a clip from each format. All three models agreed on the label for each of these videos. The notes explain what to listen for.</p>
-<div class="picker" role="group" aria-label="Choose a video format">
-<button type="button">Step by step</button>
-<button type="button">Trial and error</button>
-<button type="button">Correcting a misconception</button>
-<button type="button">Lists and trivia</button>
-<button type="button">Other stories</button>
-</div>
-<div class="stage">
-<div id="player"></div>
-<div class="notes" aria-live="polite" aria-atomic="true">
-<div id="clip-meta"></div>
-<h3 id="clip-title"></h3>
-<p id="definition"></p>
-<h4>Why it fits</h4>
-<p id="why"></p>
-<a id="original" target="_blank" rel="noopener noreferrer">Watch on TikTok ↗</a>
-</div></div>
-<small>Loading a video connects you to TikTok. Some browsers may direct you to the original post. The labels describe how each video tells its story. They don’t verify every claim.</small>
-<noscript>Turn on JavaScript to load the video examples.</noscript>
+
+<!-- BRIEF 2-CARD SCALE PRIMER -->
+<section id="scales" class="primer">
+  <div class="sec-intro" style="margin-bottom:0">
+    <span class="sec-num">Before You Explore</span>
+    <h2>Two plain-English 0-to-3 scales anchor the dataset</h2>
+    <p>Every video transcript was rated independently by three separate models on how deeply it explains underlying physical or technical mechanisms—and how strongly it risks making complex breakthroughs look deceptively effortless.</p>
+  </div>
+  <div class="primer-grid">
+    <div class="scale-card">
+      <h3>Causal &amp; Learning Depth (0 to 3)</h3>
+      <p>Measures whether a video merely names facts or walks step by step through physical forces and competing trade-offs.</p>
+      <div class="scale-rung">
+        <div><b>0</b><span>Surface trivia or labels only</span></div>
+        <div><b>1</b><span>Single cause-and-effect link</span></div>
+        <div><b>2</b><span>Multi-step physical mechanism</span></div>
+        <div><b>3</b><span>Competing systems trade-offs</span></div>
+      </div>
+    </div>
+    <div class="scale-card clay">
+      <h3>Illusion of Simplicity Risk (0 to 3)</h3>
+      <p>Measures whether the script acknowledges real limits or compresses hard engineering hurdles into effortless mastery.</p>
+      <div class="scale-rung">
+        <div><b>0</b><span>Honest about real limits</span></div>
+        <div><b>1</b><span>Normal short-form pacing</span></div>
+        <div><b>2</b><span>Smoothly glosses hard hurdles</span></div>
+        <div><b>3</b><span>“Just add X, boom, genius!”</span></div>
+      </div>
+    </div>
+  </div>
 </section>
-<section id="files"><h2>Download the data</h2><div>
-<a class="file" download href="data/videos.csv"><div><b>Videos</b><span>2,266 records with public links, engagement and sample selection flags</span></div><span class="tag">CSV ↓</span></a>
-<a class="file" download href="data/comments.csv"><div><b>Comment annotations</b><span>13,820 coded responses linked to 340 videos</span></div><span class="tag">CSV ↓</span></a>
-<a class="file" href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset/blob/main/CODEBOOK.md"><div><b>Field guide</b><span>Column definitions, units and missing values</span></div><span class="tag">Read ↗</span></a>
-<a class="file" href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset/blob/main/RUBRIC.md"><div><b>Coding rubric</b><span>16 video dimensions and 3 comment dimensions</span></div><span class="tag">Read ↗</span></a>
-<a class="file" download href="data/reliability.json"><div><b>Model agreement</b><span>Reliability estimates for each dimension</span></div><span class="tag">JSON ↓</span></a></div></section>
-<section id="methods"><h2>How we chose the videos</h2><div><h3>2,266 videos collected</h3><p>We combined keyword searches with creator catalogs to find public posts across topics such as engineering, medicine and everyday design. The sample deliberately spans teaching formats, so its proportions may differ from those across TikTok.</p>
-<h3>1,657 videos scored</h3><p>Gemini, OpenAI and TypeSafe models independently evaluated captions and transcripts. The dataset includes individual scores and combined estimates for features such as causal reasoning and the number of failed attempts.</p>
-<h3>1,443 videos in the sample</h3><p>Filter <code>in_study</code> to <code>1</code> for videos with positive views and an educational probability of at least 0.65. These videos come from 835 creator handles.</p>
-<h3>340 videos with sampled comments</h3><p>Import <code>video_id</code> as text and use it to join the files. The comments span all five formats. Of the 13,820 responses, 1,000 have ratings from three models and the rest have one. The labels describe what viewers wrote. Measuring what they learned would require separate evidence.</p>
-<p><a href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset#start-with-the-study-sample">Try the Python example ↗</a></p></div></section>
-<section><h2>Privacy &amp; citation</h2><div><p>The files retain public creator links and omit viewer identifiers, original comment text, transcripts and media. Please respect viewer privacy.</p>
-<p><strong>Suggested citation</strong><br>How TikTok teaches. Educational videos and audience responses. Version 1.0, 10 December 2026. <a href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset">GitHub dataset ↗</a></p></div></section>
+
+<!-- SECTION 1: INTERACTIVE 1,443-VIDEO SCATTER EXPLORER -->
+<section id="explorer">
+  <div class="sec-intro">
+    <span class="sec-num">Finding 01 · Rich Pedagogy Meets Easy Fluency</span>
+    <h2>Trial-and-error videos score highest on learning science—and highest on simplicity risk</h2>
+    <p>Contrary to the stereotype that viral “educational brainrot” clips are all flash and no substance, iterative trial-and-error videos average above <strong>2.2 out of 3</strong> on misconception refutation, causal depth, and step-by-step scaffolding—the highest in the entire corpus. Yet they simultaneously score highest on <strong>illusion of simplicity</strong> (1.81 out of 3), and nearly nine in ten recast real engineering history as a lone-inventor story.</p>
+    <p>Each mark below is one of our <strong>1,443 educational TikToks</strong>. Filter by format or subject domain, then hover over any dot to inspect its plain-English ratings and open the public video.</p>
+  </div>
+
+  <div class="plate">
+    <div class="plate-head">
+      <span class="plate-label">Figure 2 · Every Video Plotted by Causal Depth vs. Illusion of Simplicity</span>
+      <span class="plate-unit">Hover any dot to inspect · Click to open on TikTok</span>
+    </div>
+
+    <div class="chips" id="scatter-filters" role="group" aria-label="Filter videos on scatter plot">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All 1,443 Videos</button>
+      <button type="button" class="chip" data-filter="fmt:0" aria-pressed="false">Trial &amp; Error (340)</button>
+      <button type="button" class="chip" data-filter="fmt:1" aria-pressed="false">Single Refutation (462)</button>
+      <button type="button" class="chip" data-filter="fmt:2" aria-pressed="false">Step by Step (417)</button>
+      <button type="button" class="chip muted-clay" data-filter="brainrot" aria-pressed="false">Absurdist “Brainrot” (66)</button>
+      <button type="button" class="chip muted-slate" data-filter="dom:1" aria-pressed="false">Civil &amp; Structural</button>
+      <button type="button" class="chip muted-slate" data-filter="dom:2" aria-pressed="false">Mechanical &amp; Aero</button>
+      <button type="button" class="chip muted-slate" data-filter="dom:0" aria-pressed="false">Everyday Design</button>
+      <button type="button" class="chip muted-slate" data-filter="dom:5" aria-pressed="false">Biology &amp; Medicine</button>
+    </div>
+
+    <div class="quad-layout">
+      <svg id="scatter-svg" class="chart" viewBox="0 0 640 435" role="img" aria-label="Scatter plot comparing causal mechanism depth against illusion of simplicity risk across 1,443 educational TikTok videos"></svg>
+      <div class="inspector">
+        <div class="summary-callout">
+          <b id="quad-headline">2.48 causal · 1.81 simplicity</b>
+          <span id="quad-sub">Trial-and-error videos pack into the upper-right zone: strong physical reasoning paired with effortless lone-genius framing.</span>
+        </div>
+        <div class="point-card" id="point-card" aria-live="polite">
+          <h4>Inspect any video</h4>
+          <p class="meta">Move your cursor over any mark on the chart to view its creator, topic, views, plain-English scores, and TikTok link.</p>
+        </div>
+      </div>
+    </div>
+
+    <details class="tech-drawer">
+      <summary>Compare exact averages &amp; engagement medians across all five formats</summary>
+      <div class="drawer-body pub-table-wrap">
+        <table class="pub-table" aria-label="Format averages and engagement medians">
+          <thead>
+            <tr>
+              <th>Video Format</th>
+              <th class="num">Videos</th>
+              <th class="num">Med. Views</th>
+              <th class="num">Like %</th>
+              <th class="num">Save %</th>
+              <th class="num">Causal (0–3)</th>
+              <th class="num">Refute (0–3)</th>
+              <th class="num">Simplicity (0–3)</th>
+            </tr>
+          </thead>
+          <tbody id="format-tbody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <p class="fig-caption">
+      <strong class="cap-lead">Figure 2.</strong>
+      <em>Trial-and-error explainers cluster in the high-mechanism, high-simplicity corner, whereas step-by-step walkthroughs stay lower on simplicity risk.</em>
+      Filled black circles mark trial-and-error videos; hollow circles mark step-by-step explainers; diamonds mark single-refutation clips; small triangles mark listicles and general narratives. Dotted lines mark the 1.5 midpoint of each 0–3 scale.
+    </p>
+  </div>
+</section>
+
+<!-- SECTION 2: WITHIN-CREATOR ESCALATION & DOMAIN BOUNDARIES -->
+<section id="within">
+  <div class="sec-intro">
+    <span class="sec-num">Finding 02 · Beyond Big Channels &amp; Shock Jokes</span>
+    <h2>Inside the same channel, adding failure cycles lifts views—specifically in engineering domains</h2>
+    <p>Could viral trial-and-error videos simply belong to bigger accounts? To test that, we compared videos <strong>inside the same creator’s catalog</strong> across 32 multi-video accounts (547 videos). Holding voice, follower count, and animation style constant, videos with three or more failure-and-patch cycles reliably outperformed that creator’s own baseline—whereas absurdist humor alone did not reliably boost views.</p>
+    <p>Equally revealing, the format is bounded by subject matter: trial-and-error accounts for <strong>27% to 47%</strong> of engineering and everyday-design clips (and lifts like rates across all three), yet nearly disappears in biology, economics, and history.</p>
+  </div>
+
+  <div class="two-plate">
+    <div class="plate">
+      <div class="plate-head">
+        <span class="plate-label">Figure 3A · Within-Creator Failure Escalation</span>
+        <span class="plate-unit">32 creators · 547 videos (0 = creator’s average)</span>
+      </div>
+      <svg id="within-svg" class="chart" viewBox="0 0 490 250" role="img" aria-label="Open-L line chart showing views rising above each creator baseline as failure cycles increase from 0 to 3+, while save rate stays flat"></svg>
+
+      <div class="depth-tabs" role="group" aria-label="Inspect failure-escalation depth">
+        <button type="button" class="depth-btn" data-bin="0" aria-pressed="false"><small>0 rounds</small><b>Expository</b></button>
+        <button type="button" class="depth-btn" data-bin="1" aria-pressed="false"><small>1 round</small><b>Single Flaw</b></button>
+        <button type="button" class="depth-btn" data-bin="2" aria-pressed="false"><small>2 rounds</small><b>Two Fixes</b></button>
+        <button type="button" class="depth-btn" data-bin="3" aria-pressed="true"><small>3+ rounds</small><b>Full Arc</b></button>
+      </div>
+      <div id="depth-detail" class="depth-detail" aria-live="polite"></div>
+
+      <p class="fig-caption">
+        <strong class="cap-lead">Figure 3A.</strong>
+        <em>Adding failure-and-patch cycles lifts views above a creator’s own average while leaving bookmarking saves flat.</em>
+        Vertical values are within-creator <em>z</em>-scores (0 = that account’s typical video; positive = above baseline). Click any cycle button above to inspect exact counts.
+      </p>
+    </div>
+
+    <div class="plate">
+      <div class="plate-head">
+        <span class="plate-label">Figure 3B · Where Trial-and-Error Thrives</span>
+        <span class="plate-unit">1,443 videos across 8 subject domains</span>
+      </div>
+
+      <div class="chips" id="domain-mode" role="group" aria-label="Switch domain chart view">
+        <button type="button" class="chip" data-mode="share" aria-pressed="true">Share Using Trial &amp; Error (%)</button>
+        <button type="button" class="chip muted-slate" data-mode="lift" aria-pressed="false">Like-Rate Lift vs. Other Formats</button>
+      </div>
+
+      <svg id="domain-svg" class="chart" viewBox="0 0 510 305" role="img" aria-label="Horizontal bar chart showing iterative failure-escalation concentrated in Everyday Design, Civil, and Mechanical Engineering"></svg>
+
+      <p class="fig-caption">
+        <strong class="cap-lead">Figure 3B.</strong>
+        <em>Trial-and-error thrives in artifact-design domains where structures balance competing physical constraints.</em>
+        Switch views above to compare how often each domain uses the format versus how much it lifts average like rates.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: WATCH FIVE REAL EXAMPLES (PRESERVED INTERACTIVE STAGE) -->
+<section id="formats">
+  <div class="sec-intro">
+    <span class="sec-num">Watch the Formats · Curated Corpus Examples</span>
+    <h2>Five ways TikTok tells an educational story</h2>
+    <p>Statistics are easier to trust once you hear the scripts directly. Choose any of the five teaching formats below to load a real public video from the dataset on which all three coding models agreed—complete with plain-English notes on what to listen for.</p>
+  </div>
+
+  <div class="plate">
+    <div class="chips picker" role="group" aria-label="Choose a video format">
+      <button type="button" class="chip">Step by step</button>
+      <button type="button" class="chip">Trial and error</button>
+      <button type="button" class="chip">Correcting a misconception</button>
+      <button type="button" class="chip">Lists and trivia</button>
+      <button type="button" class="chip">Other stories</button>
+    </div>
+
+    <div class="video-stage">
+      <div id="player"></div>
+      <div class="video-notes" aria-live="polite" aria-atomic="true">
+        <div id="clip-meta"></div>
+        <h3 id="clip-title"></h3>
+        <p id="definition"></p>
+        <h4>What to listen for</h4>
+        <p id="why"></p>
+        <a id="original" target="_blank" rel="noopener noreferrer">Watch original on TikTok ↗</a>
+      </div>
+    </div>
+    <small class="video-disclaimer">Loading a clip connects directly to TikTok’s official embed player (no media is rehosted here). Format labels describe how a clip tells its story; they do not fact-check every technical claim.</small>
+  </div>
+</section>
+
+<!-- SECTION 4: AI-STYLE TRADEOFF, FORMAT PROFILES & PRINTABLE FIGURES -->
+<section id="profiles">
+  <div class="sec-intro">
+    <span class="sec-num">Finding 03 · Synthetic Narration &amp; Printable Figures</span>
+    <h2>Formulaic AI-style narration carries a double penalty</h2>
+    <p>Viewers often suspect that viral 3D engineering clips are recycled AI templates. Across our corpus, moving from natural human speakers to formulaic or machine-translated templates more than doubles <strong>illusion of simplicity risk</strong> (0.69 to 1.66) while cutting <strong>genuine “Aha!” comments nearly in half</strong> (17.4% down to 9.4%).</p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="plate">
+      <div class="plate-head">
+        <span class="plate-label" id="fig4-label">Figure 4 · Natural Human vs. AI-Templated Narration</span>
+        <span class="plate-unit" id="fig4-unit">4 narration tiers (1,443 videos · 330 comment threads)</span>
+      </div>
+
+      <div class="chips" id="fig4-mode" role="group" aria-label="Switch Figure 4 view">
+        <button type="button" class="chip" data-view="ai" aria-pressed="true">AI-Style Tradeoff</button>
+        <button type="button" class="chip muted-slate" data-view="profile" aria-pressed="false">Compare All 5 Formats</button>
+      </div>
+
+      <div class="chips" id="profile-toggles" style="display:none;margin-top:-6px" role="group" aria-label="Toggle video formats on dot profile">
+        <button type="button" class="chip" data-fmt="iterative_failure_escalation" aria-pressed="true">&bull; Trial &amp; Error</button>
+        <button type="button" class="chip" data-fmt="step_by_step_how_it_works" aria-pressed="true">&#9675; Step by Step</button>
+        <button type="button" class="chip" data-fmt="single_misconception_refutation" aria-pressed="true">&#9650; Single Refutation</button>
+        <button type="button" class="chip" data-fmt="listicle_or_trivia" aria-pressed="false">&#9633; Listicle / Trivia</button>
+      </div>
+
+      <svg id="fig4-svg" class="chart" viewBox="0 0 500 325" role="img" aria-label="Interactive chart showing rising epistemic risk and falling audience learning across human-to-AI narration tiers"></svg>
+
+      <p class="fig-caption" id="fig4-cap">
+        <strong class="cap-lead">Figure 4.</strong>
+        <em>Formulaic or machine-translated narration simultaneously inflates simplicity illusions and dampens viewer insight.</em>
+        Switch views above to compare all five teaching formats across eight learning-science and rhetorical dimensions.
+      </p>
+    </div>
+
+    <div class="plate">
+      <div class="plate-head">
+        <span class="plate-label">Printable Publication Figures</span>
+        <span class="plate-unit">600-DPI Monochrome PNG &amp; Vector PDF</span>
+      </div>
+      <div class="chips" id="pub-fig-chips" role="group" aria-label="Choose a printable figure">
+        <button type="button" class="chip muted-slate" aria-pressed="true">1. Pedagogy</button>
+        <button type="button" class="chip muted-slate" aria-pressed="false">2. Audience Paradox</button>
+        <button type="button" class="chip muted-slate" aria-pressed="false">3. Within Creators</button>
+        <button type="button" class="chip muted-slate" aria-pressed="false">4. Engagement vs. Learning</button>
+        <button type="button" class="chip muted-slate" aria-pressed="false">5. AI-Style Penalty</button>
+        <button type="button" class="chip muted-slate" aria-pressed="false">6. Domain Boundary</button>
+      </div>
+      <div class="fig-stage">
+        <img id="pub-fig-img" src="figures/fig1_archetype_pedagogy.png" alt="Mean calibrated rubric scores across educational TikTok narrative archetypes">
+      </div>
+      <div class="fig-actions">
+        <h3 id="pub-fig-title"></h3>
+        <div class="fig-links">
+          <a id="pub-fig-png" class="secondary" href="figures/fig1_archetype_pedagogy.png" download>PNG ↓</a>
+          <a id="pub-fig-pdf" href="figures/fig1_archetype_pedagogy.pdf" download>Vector PDF ↓</a>
+        </div>
+      </div>
+      <p id="pub-fig-cap" class="fig-caption" style="margin-top:12px"></p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: METHODS, LIMITS, DOWNLOADS & CITATION -->
+<section id="files">
+  <div class="sec-intro">
+    <span class="sec-num">Methods, Limits &amp; Open Files</span>
+    <h2>How we checked the ratings—and how to cite this dataset</h2>
+    <p>Every transcript in the scored collection (1,657 videos) and a 1,041-comment validation panel were rated independently by three separate calibrated decision models (Google, OpenAI, and TypeSafe). To protect viewer privacy, raw transcripts, raw comment text, and individual commenter usernames are omitted from all released files.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="plate">
+      <h3>What these records can—and cannot—prove</h3>
+      <ul class="candor-list">
+        <li><strong>Public comments are not delayed learning tests.</strong> Comment threads reveal spontaneous cognitive and social stances at scale, not what silent viewers retain a week later.</li>
+        <li><strong>Balanced sampling, not a random draw of TikTok.</strong> We combined 50 multi-domain keyword queries with 26 creator catalogs to avoid popularity-only survivorship bias and enable within-creator comparisons.</li>
+        <li><strong>High agreement on narrative structure, low on factual accuracy.</strong> Across three independent models, Krippendorff’s &alpha; ranged from <strong>0.70 to 0.95</strong> on core pedagogical dimensions and <strong>0.72</strong> on comment stances, while transcript-only factual accuracy risk (0.38) should be treated strictly as exploratory.</li>
+      </ul>
+
+      <details class="tech-drawer">
+        <summary>Inspect three-model agreement across all 19 dimensions</summary>
+        <div class="drawer-body">
+          <div class="chips" style="margin-bottom:10px" id="rel-tabs" role="group" aria-label="Switch between video and comment reliability">
+            <button type="button" class="chip" data-rel="videos" aria-pressed="true">Videos (1,657)</button>
+            <button type="button" class="chip" data-rel="comments" aria-pressed="false">Comments (1,041)</button>
+          </div>
+          <p class="table-note" style="margin:0 0 10px">Bars show Krippendorff’s &alpha; across Google, OpenAI, and TypeSafe decision models (0 = chance, 1 = perfect agreement; 0.70+ indicates solid reliability).</p>
+          <div id="rel-bars"></div>
+        </div>
+      </details>
+
+      <details class="tech-drawer">
+        <summary>Quick Python starter snippet</summary>
+        <div class="drawer-body">
+          <pre style="margin:0;padding:12px;background:var(--paper);border:1px solid var(--rule);font:400 12px/1.5 var(--mono);overflow-x:auto">import pandas as pd
+
+videos = pd.read_csv("data/videos.csv", dtype={"video_id": "string"})
+comments = pd.read_csv("data/comments.csv", dtype={"video_id": "string"})
+study = videos.query("in_study == 1")  # 1,443 educational videos
+merged = comments.merge(study[["video_id", "narrative_structure"]], on="video_id")
+print(pd.crosstab(merged.narrative_structure, merged.comment_cognitive_type, normalize="index").round(3))</pre>
+        </div>
+      </details>
+    </div>
+
+    <div>
+      <div class="file-list">
+        <a class="file-item zip" download href="tiktok-learning-v1.zip">
+          <div><b>Complete v1.1 Dataset Bundle</b><span>CSV/JSON tables, codebook, rubric, dataset card, citation file, and verification script</span></div>
+          <span class="file-badge">ZIP ↓</span>
+        </a>
+        <a class="file-item" download href="data/videos.csv">
+          <div><b>data/videos.csv</b><span>2,266 videos (1,657 coded; 1,443 in-study via <code>in_study=1</code>) with tri-model scores</span></div>
+          <span class="file-badge">CSV ↓</span>
+        </a>
+        <a class="file-item" download href="data/comments.csv">
+          <div><b>data/comments.csv</b><span>13,820 coded top-level audience responses linked to 340 study videos</span></div>
+          <span class="file-badge">CSV ↓</span>
+        </a>
+        <a class="file-item" download href="data/reliability.json">
+          <div><b>data/reliability.json</b><span>Tri-model Krippendorff’s &alpha;, pairwise correlations, and per-model means</span></div>
+          <span class="file-badge">JSON ↓</span>
+        </a>
+        <a class="file-item" href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset/blob/main/CODEBOOK.md">
+          <div><b>CODEBOOK.md &amp; RUBRIC.md</b><span>Column definitions and exact scoring prompts for all 19 dimensions</span></div>
+          <span class="file-badge">Docs ↗</span>
+        </a>
+        <a class="file-item" href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset/blob/main/DATASET_CARD.md">
+          <div><b>DATASET_CARD.md</b><span>Sampling architecture, privacy safeguards, and known methodological limits</span></div>
+          <span class="file-badge">Card ↗</span>
+        </a>
+      </div>
+
+      <div class="cite-box" id="cite">
+        <div class="cite-head">
+          <b id="cite-title">How to Cite This Dataset</b>
+          <div class="cite-controls">
+            <button type="button" class="cite-tab" data-cite="apa" aria-pressed="true">APA</button>
+            <button type="button" class="cite-tab" data-cite="bibtex" aria-pressed="false">BibTeX</button>
+            <button type="button" class="copy-btn" id="copy-cite">Copy</button>
+          </div>
+        </div>
+        <pre id="cite-pre">Walton, D. (2026). How TikTok Teaches: Educational Short-Form Videos, Learning-Science Structure, and Audience Responses (Version 1.1) [Data set]. Zenodo. https://github.com/devanwaltonai-blip/tiktok-learning-dataset</pre>
+        <p class="cite-orcid">Curated by <strong>Devan Walton</strong> · ORCID <a href="https://orcid.org/0009-0009-4905-7976" target="_blank" rel="noopener noreferrer">0009-0009-4905-7976 ↗</a> · License: CC-BY-4.0</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 </main>
-<footer><span>Learning on TikTok · December 2026</span><a href="#">Back to top ↑</a></footer>
-</body></html>
+
+<div class="site-footer">
+  <footer>
+    <span><strong>How TikTok Teaches (v1.1)</strong> · Curated by Devan Walton (<a href="https://orcid.org/0009-0009-4905-7976">ORCID 0009-0009-4905-7976</a>)</span>
+    <span>Public links retained for provenance; viewer handles and raw text omitted · <a href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset">GitHub ↗</a></span>
+  </footer>
+</div>
+
+</body>
+</html>

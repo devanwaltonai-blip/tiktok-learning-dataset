@@ -1,0 +1,25 @@
+{
+  "title": "How TikTok Teaches: Educational Short-Form Videos, Learning-Science Structure, and Audience Responses (v1.1)",
+  "upload_type": "dataset",
+  "description": "An open multi-domain learning-sciences dataset pairing 2,266 public TikTok videos (1,657 scored across three independent calibrated decision-model families; 1,443 in-study educational videos across 835 creators) with 13,820 coded audience comments across 340 videos, examining iterative failure-escalation ('educational brainrot'), misconception refutation, causal depth, illusion of simplicity, and viewer cognitive stances.",
+  "creators": [
+    {
+      "name": "Walton, Devan",
+      "orcid": "0009-0009-4905-7976"
+    }
+  ],
+  "keywords": [
+    "informal learning",
+    "learning sciences",
+    "TikTok",
+    "short-form video",
+    "educational brainrot",
+    "productive failure",
+    "conceptual change",
+    "illusion of explanatory depth",
+    "social media dataset"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.1.0"
+}
