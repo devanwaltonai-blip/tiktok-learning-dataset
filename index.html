@@ -31,9 +31,9 @@
       </span>
     </a>
     <nav aria-label="Primary sections">
+      <a href="#formats">The 5 Formats</a>
       <a href="#explorer">Video Explorer</a>
       <a href="#within">Within Creators</a>
-      <a href="#formats">Watch Clips</a>
       <a href="#profiles">AI &amp; Figures</a>
       <a href="#files">Data &amp; Cite</a>
       <a class="nav-gh" href="https://github.com/devanwaltonai-blip/tiktok-learning-dataset">GitHub ↗</a>
@@ -52,7 +52,7 @@
     <p>Across <strong>1,443 educational TikTok videos</strong> and <strong>13,820 coded viewer comments</strong>, we found a striking paradox: viral trial-and-error explainers pack in the strongest learning-science structure in the corpus—yet their lone-genius payoff floods comment threads with playful ego-flattery while crowding out follow-up curiosity.</p>
     <div class="actions">
       <a class="btn-primary" href="tiktok-learning-v1.zip" download>Download Dataset (ZIP) ↓</a>
-      <a class="btn-ghost" href="#explorer">Explore all 1,443 videos ↓</a>
+      <a class="btn-ghost" href="#formats">See the 5 formats ↓</a>
     </div>
     <div class="kpi-strip">
       <div class="kpi"><b>1,443</b><span>Educational videos across 835 creators</span></div>
@@ -105,6 +105,63 @@
     </p>
   </div>
 </div>
+
+<!-- SECTION 0: INTRODUCING THE 5 FORMATS & REAL COVER PREVIEWS UP FRONT -->
+<section id="formats">
+  <div class="sec-intro">
+    <span class="sec-num">Start Here · Meet the Five Teaching Formats</span>
+    <h2>Five ways TikTok tells an educational story</h2>
+    <p>Before diving into the charts below, it helps to see what each video format actually looks and sounds like. Every clip in our 1,443-video study sample falls into one of five narrative formats. Click any format card below to preview a real cover still, read what makes it distinct, and play the clip on demand.</p>
+  </div>
+
+  <div class="plate">
+    <div class="format-cards" role="group" aria-label="Choose a video format to preview">
+      <button type="button" class="format-card" aria-pressed="false">
+        <b>Step by step</b>
+        <small>417 videos · 29%</small>
+        <span>Walks chronologically through how an existing system works in the third person.</span>
+      </button>
+      <button type="button" class="format-card" aria-pressed="true">
+        <b>Trial and error</b>
+        <small>340 videos · 24%</small>
+        <span>Casts you as the builder patching cascading physical failures until you “invent” it.</span>
+      </button>
+      <button type="button" class="format-card" aria-pressed="false">
+        <b>Misconception</b>
+        <small>462 videos · 32%</small>
+        <span>Challenges one plausible everyday guess and replaces it with the real mechanism.</span>
+      </button>
+      <button type="button" class="format-card" aria-pressed="false">
+        <b>Lists &amp; trivia</b>
+        <small>116 videos · 8%</small>
+        <span>Groups several standalone facts or accidental inventions under a loose theme.</span>
+      </button>
+      <button type="button" class="format-card" aria-pressed="false">
+        <b>Other stories</b>
+        <small>108 videos · 7%</small>
+        <span>Historical anecdotes and narrative explainers outside the four structures above.</span>
+      </button>
+    </div>
+
+    <div class="video-stage">
+      <div id="player"></div>
+      <div class="video-notes" aria-live="polite" aria-atomic="true">
+        <div id="clip-meta"></div>
+        <h3 id="clip-title"></h3>
+        <p id="definition"></p>
+        <h4>What to listen for</h4>
+        <p id="why"></p>
+        <a id="original" target="_blank" rel="noopener noreferrer">Watch original on TikTok ↗</a>
+      </div>
+    </div>
+
+    <div class="brainrot-note">
+      <b>What about “Absurdist Brainrot” in the charts?</b> Across the corpus, 66 videos—most of them trial-and-error parodies—dial up crude shock hooks or absurd leaps (such as building a nuclear power plant to power a bedroom fan), scoring <strong>1.8 or higher out of 3</strong> on our absurdity scale. Separating them lets us compare clean engineering trial-and-error directly against overt “brainrot.”
+    </div>
+
+    <small class="video-disclaimer">Cover stills are real frames from the five public TikTok clips; clicking Play connects to TikTok’s official embed player. Format labels describe how each clip tells its story and do not verify every technical claim.</small>
+  </div>
+</section>
 
 <!-- BRIEF 2-CARD SCALE PRIMER -->
 <section id="scales" class="primer">
@@ -258,38 +315,6 @@
         Switch views above to compare how often each domain uses the format versus how much it lifts average like rates.
       </p>
     </div>
-  </div>
-</section>
-
-<!-- SECTION 3: WATCH FIVE REAL EXAMPLES (PRESERVED INTERACTIVE STAGE) -->
-<section id="formats">
-  <div class="sec-intro">
-    <span class="sec-num">Watch the Formats · Curated Corpus Examples</span>
-    <h2>Five ways TikTok tells an educational story</h2>
-    <p>Statistics are easier to trust once you hear the scripts directly. Choose any of the five teaching formats below to load a real public video from the dataset on which all three coding models agreed—complete with plain-English notes on what to listen for.</p>
-  </div>
-
-  <div class="plate">
-    <div class="chips picker" role="group" aria-label="Choose a video format">
-      <button type="button" class="chip">Step by step</button>
-      <button type="button" class="chip">Trial and error</button>
-      <button type="button" class="chip">Correcting a misconception</button>
-      <button type="button" class="chip">Lists and trivia</button>
-      <button type="button" class="chip">Other stories</button>
-    </div>
-
-    <div class="video-stage">
-      <div id="player"></div>
-      <div class="video-notes" aria-live="polite" aria-atomic="true">
-        <div id="clip-meta"></div>
-        <h3 id="clip-title"></h3>
-        <p id="definition"></p>
-        <h4>What to listen for</h4>
-        <p id="why"></p>
-        <a id="original" target="_blank" rel="noopener noreferrer">Watch original on TikTok ↗</a>
-      </div>
-    </div>
-    <small class="video-disclaimer">Loading a clip connects directly to TikTok’s official embed player (no media is rehosted here). Format labels describe how a clip tells its story; they do not fact-check every technical claim.</small>
   </div>
 </section>
 

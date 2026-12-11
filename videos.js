@@ -1,67 +1,78 @@
-// Each example is a public video in data/videos.csv. The notes paraphrase the clips.
+// Each example is a public video in data/videos.csv where all three coding models agreed on the format label.
 const clips = [
   {
     id: '7674823872344100113', handle: 'structpoint', time: '0:40',
+    formatLabel: 'Step by step', countNote: '417 videos · 28.4% learning comments',
     title: 'Where does the weight of a car go on a bridge?',
-    definition: 'A step-by-step video follows one process from beginning to end. Each step explains how the next one happens.',
-    why: 'Follow the weight of the car. It passes from the road surface to the beams, then through the supports and down into the soil. The creator uses each part of the bridge to explain what the next part does.'
+    definition: 'A step-by-step video follows one physical or technical process from start to finish in the third person, explaining how each stage leads to the next without walking through failed naive designs.',
+    why: 'Follow the weight of the car. It passes from the road surface to the beams, down through the piers, and into the soil. Each component explains what the next component handles.'
   },
   {
     id: '7715387819794976030', handle: 'theitfails', time: '1:17',
+    formatLabel: 'Trial and error', countNote: '340 videos · 22.8% ego-play comments (clean)',
     title: 'How do you stop waves from washing over a seawall?',
-    definition: 'In a trial-and-error video, a design runs into a problem, gets a fix and then faces another problem. We look for at least two rounds of failure and repair.',
-    why: 'Waves spill over the straight wall, so the narrator curves the top to turn the water back. The waves still dig away at the base, so the narrator adds rocks. When storms loosen the rocks, interlocking concrete blocks take their place.'
+    definition: 'In a trial-and-error (iterative failure-escalation) video, a naive design runs into a physical failure, receives a fix, and then hits a new failure—repeating across two or more rounds before revealing the real-world invention.',
+    why: 'Waves spill over the straight wall, so the narrator curves the top to turn water back. Waves still erode the base, so rocks get added. When storms loosen the rocks, interlocking tetrapod blocks take their place.'
   },
   {
     id: '7712099500701093127', handle: 'statumframe', time: '0:10',
+    formatLabel: 'Correcting a misconception', countNote: '462 videos · 23.8% technical critique',
     title: 'Are escalator brushes there to clean your shoes?',
-    definition: 'A misconception video starts with a plausible idea, challenges it and offers a different explanation.',
-    why: 'The clip opens with the shoe-cleaning guess. Then it points to the gap beside the moving steps and explains how the brushes steer feet away from it. That single correction is the whole story.'
+    definition: 'A single-refutation video opens with one plausible everyday intuition or myth, directly challenges it, and replaces it with the real mechanism without multi-round design iteration.',
+    why: 'The clip starts with the common shoe-cleaning guess, then points to the narrow gap beside the moving steps and shows how the bristles gently steer feet and laces away from the pinch zone.'
   },
   {
     id: '7707494625963003167', handle: 'i.wonderalot', time: '1:07',
+    formatLabel: 'Lists and trivia', countNote: '116 videos · rapid fact collections',
     title: 'What do bubble wrap and ice pops have in common?',
-    definition: 'A list groups several short examples under one theme. Each example makes sense on its own.',
-    why: 'The narrator moves from bubble wrap to microwave ovens, sticky notes and ice pops. Each item gets its own origin story. You could swap their order and the theme of accidental inventions would still work.'
+    definition: 'A listicle or trivia clip groups multiple independent facts or mini-stories under one loose umbrella theme rather than building a single deep causal chain.',
+    why: 'The narrator jumps from bubble wrap to microwave ovens, sticky notes, and ice pops. Each item stands on its own—you could reorder them and the theme of accidental inventions would stay intact.'
   },
   {
     id: '7711429449144601878', handle: 'mrnotsoboring', time: '1:18',
+    formatLabel: 'Other stories', countNote: '108 videos · historical & narrative clips',
     title: 'Why did the first runner across the line look so rested?',
-    definition: '“Other stories” includes accounts of people and events that fall outside the four explanation formats. This one is a historical anecdote.',
-    why: 'The narrator opens at the finish of the 1904 Olympic marathon, then goes back to reveal that a runner rode in a car for part of the race. The question driving the story is what happened to the runners and who actually won.'
+    definition: '“Other stories” covers historical anecdotes, human-interest narratives, and documentary explainers that fall outside the four structured instructional formats above.',
+    why: 'The narrator opens at the finish of the chaotic 1904 Olympic marathon and works backward to reveal that a runner rode part of the course in a car. The hook is a historical story rather than a physical mechanism.'
   }
 ];
+
 const player = document.querySelector('#player');
-const pickers = [...document.querySelectorAll('.picker button')];
+const formatCards = [...document.querySelectorAll('.format-card')];
+
 function showClip(index) {
   const clip = clips[index];
-  pickers.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+  formatCards.forEach((card, i) => card.setAttribute('aria-pressed', String(i === index)));
   document.querySelector('#clip-title').textContent = clip.title;
   document.querySelector('#definition').textContent = clip.definition;
   document.querySelector('#why').textContent = clip.why;
-  document.querySelector('#clip-meta').textContent = '@' + clip.handle + ' · ' + clip.time;
+  document.querySelector('#clip-meta').textContent = clip.formatLabel + ' · @' + clip.handle + ' · ' + clip.time;
   const link = document.querySelector('#original');
   link.href = 'https://www.tiktok.com/@' + clip.handle + '/video/' + clip.id;
-  player.replaceChildren(preview(index, clip.title, clip.time, () => {
-  const frame = document.createElement('iframe');
-  frame.title = pickers[index].textContent + ' — ' + clip.title;
-  frame.allow = 'fullscreen; encrypted-media; picture-in-picture';
-  frame.allowFullscreen = true;
-  frame.loading = 'lazy';
-  frame.src = 'https://www.tiktok.com/player/v1/' + clip.id + '?autoplay=0&rel=0&description=0&music_info=0';
-  player.replaceChildren(frame);
-  frame.focus();
+
+  player.replaceChildren(preview(clip, () => {
+    const frame = document.createElement('iframe');
+    frame.title = clip.formatLabel + ' — ' + clip.title;
+    frame.allow = 'fullscreen; encrypted-media; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.loading = 'lazy';
+    frame.src = 'https://www.tiktok.com/player/v1/' + clip.id + '?autoplay=0&rel=0&description=0&music_info=0';
+    player.replaceChildren(frame);
+    frame.focus();
   }));
 }
-pickers.forEach((button, index) => button.addEventListener('click', () => {
-  if (button.getAttribute('aria-pressed') !== 'true') showClip(index);
+
+formatCards.forEach((card, index) => card.addEventListener('click', () => {
+  if (card.getAttribute('aria-pressed') !== 'true') showClip(index);
 }));
+
 function openTrialExample() {
   showClip(1);
   document.querySelector('#formats').scrollIntoView();
 }
 if (location.hash === '#trial-and-error') openTrialExample();
-else showClip(0);
+else showClip(1); // Start on Trial and Error (the seawall anchor story!)
+
 window.addEventListener('hashchange', () => {
   if (location.hash === '#trial-and-error') openTrialExample();
 });
