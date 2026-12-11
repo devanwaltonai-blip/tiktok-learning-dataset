@@ -1,6 +1,6 @@
 # How TikTok Teaches (v1.1)
 
-**Curator:** Devan Walton ([ORCID: 0009-0009-4905-7976](https://orcid.org/0009-0009-4905-7976))
+**Curator:** Devan Walton ([ORCID: 0009-0009-4905-7976](https://orcid.org/0009-0009-4905-7976)) · **DOI:** [10.5281/zenodo.25078836](https://doi.org/10.5281/zenodo.25078836) (Concept DOI: [10.5281/zenodo.25078835](https://doi.org/10.5281/zenodo.25078835))
 
 [Explore the interactive website](https://devanwaltonai-blip.github.io/tiktok-learning-dataset/) · [Download the v1.1 bundle](https://devanwaltonai-blip.github.io/tiktok-learning-dataset/tiktok-learning-v1.zip) · [Dataset Card](DATASET_CARD.md) · [Codebook](CODEBOOK.md) · [Coding Rubric](RUBRIC.md)
 
@@ -42,7 +42,7 @@ This release retains public creator handles and TikTok links for provenance whil
 
 ### APA Citation
 
-> Walton, D. (2026). *How TikTok Teaches: Educational Short-Form Videos, Learning-Science Structure, and Audience Responses* (Version 1.1) [Data set]. Zenodo. https://github.com/devanwaltonai-blip/tiktok-learning-dataset
+> Walton, D. (2026). *How TikTok Teaches: Educational Short-Form Videos, Learning-Science Structure, and Audience Responses* (Version 1.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25078836
 
 ### BibTeX
 
@@ -54,7 +54,8 @@ This release retains public creator handles and TikTok links for provenance whil
   year      = {2026},
   month     = dec,
   publisher = {Zenodo},
-  url       = {https://github.com/devanwaltonai-blip/tiktok-learning-dataset},
+  doi       = {10.5281/zenodo.25078836},
+  url       = {https://doi.org/10.5281/zenodo.25078836},
   note      = {ORCID: 0009-0009-4905-7976}
 }
 ```

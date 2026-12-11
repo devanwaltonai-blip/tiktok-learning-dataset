@@ -7,6 +7,7 @@ authors:
     given-names: "Devan"
     orcid: "https://orcid.org/0009-0009-4905-7976"
 version: "1.1.0"
+doi: "10.5281/zenodo.25078836"
 date-released: "2026-12-10"
 repository-code: "https://github.com/devanwaltonai-blip/tiktok-learning-dataset"
 url: "https://devanwaltonai-blip.github.io/tiktok-learning-dataset/"

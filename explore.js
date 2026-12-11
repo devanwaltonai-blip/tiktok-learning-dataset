@@ -786,9 +786,8 @@
   const citePre = document.getElementById("cite-pre");
   const copyBtn = document.getElementById("copy-cite");
 
-  // Populated with official Zenodo DOI once minted
-  const ZENODO_DOI = window.TIKTOK_DOI || "";
-  const DOI_URL = ZENODO_DOI ? `https://doi.org/${ZENODO_DOI}` : "https://github.com/devanwaltonai-blip/tiktok-learning-dataset";
+  const ZENODO_DOI = "10.5281/zenodo.25078836";
+  const DOI_URL = `https://doi.org/${ZENODO_DOI}`;
 
   const CITE_TEXT = {
     apa: `Walton, D. (2026). How TikTok Teaches: Educational Short-Form Videos, Learning-Science Structure, and Audience Responses (Version 1.1) [Data set]. Zenodo. ${DOI_URL}`,
